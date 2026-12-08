@@ -1,0 +1,1 @@
+Added read-only federated timelines. Add an administrator-enabled HTTPS source to browse public posts. When federation publishing is enabled, new posts can be shared publicly, including anonymously. Federation requires a configured server running 2.7.0 or later.

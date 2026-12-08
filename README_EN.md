@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/Version-2.6.8-orange)](package.json)
+[![Version](https://img.shields.io/badge/Version-2.7.0-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -32,7 +32,7 @@ PaperPhonePlus is a WeChat-style end-to-end encrypted instant messaging applicat
 | 👥 Group Chat | Up to 2,000 members; new messages use Sender Key encryption and identity signatures with historical key epochs |
 | 💬 Rich Messaging | Text, images, video, files, voice messages, message replies, emoji panel, Telegram sticker packs, read receipts |
 | 🌐 Moments | Post updates (text + images/video), likes, comments, tag-based visibility |
-| 📰 Timeline | Xiaohongshu-style public feed with waterfall layout, anonymous posting |
+| 📰 Timeline | Local masonry feed, anonymous posting, per-post public sharing and read-only federated timelines |
 | 🔔 Push Notifications | ntfy free-software notifications without Google Play Services |
 | 🌐 Multi-language | Chinese, English, Japanese, Korean, French, German, Russian, Spanish |
 | 🔑 Two-Factor Auth | Google Authenticator-compatible TOTP with 8 recovery codes |
@@ -50,9 +50,13 @@ Version `2.6.5` refreshes friends after connecting or receiving a friendship cha
 
 Version 2.6.8 syncs shared frontend `9cc5486`. Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
 
-### 2.6.7 Upgrade and Validation
+### 2.7.0 Federated Timelines
 
-Deploy upstream server version 2.6.7 or later, which includes friendship fixes `d3e95fe` and `0d65d79`. On startup, it repairs reciprocal friendship records and supports the updated friend APIs and `friendship_changed` notifications. The updated group key distribution is supported from Android client version 2.6.5. Group members using earlier clients should upgrade.
+Synced shared client `d12cc71`. Added read-only federated timelines. Add an administrator-enabled HTTPS source to browse public posts. When federation publishing is enabled, new posts can be shared publicly, including anonymously. Federation requires a configured server running 2.7.0 or later. Named authors appear as `username@domain`. Friends, chats, Moments and calls remain local to each server.
+
+### Account and Friendship Upgrade Checks
+
+Deploy upstream server version 2.6.7 or later, which includes friendship fixes `d3e95fe` and `0d65d79`. Starting with 2.7.0, administrators repair reciprocal friendships in the dashboard for one user or all users. The server still supports the friend APIs and `friendship_changed` notifications. The updated group key distribution is supported from Android client version 2.6.5. Group members using earlier clients should upgrade.
 
 ```bash
 npm run test:security
@@ -213,11 +217,11 @@ cd android
 
 ### F-Droid Build
 
-Version `2.6.8` (`versionCode 26008`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
+Version `2.7.0` (`versionCode 27000`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
 
-The F-Droid build metadata in this repository targets `2.6.8` (`26008`), pinned to the source for `v2.6.8`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
+The F-Droid build metadata in this repository targets `2.7.0` (`27000`), pinned to the source for `v2.7.0`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
 
-Download: [GitHub Release v2.6.8](https://github.com/619dev/ppp-f-droid/releases/tag/v2.6.8). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
+Download: [GitHub Release v2.7.0](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.0). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
 
 ---
 

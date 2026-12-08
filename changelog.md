@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.0 — 2026-12-08
+
+- Added read-only federated timeline tabs, per-post public sharing and support for administrator-enabled HTTPS sources. Federation requires server version 2.7.0 or later.
+- Updated Android, package, profile footer and F-Droid metadata to 2.7.0 (27000).
+
+- 新增只读跨服时间线、按帖公开和管理员授权的 HTTPS 来源。跨服功能需 2.7.0 或更新服务端。
+- Android、包元数据、个人信息页底部和 F-Droid 元数据更新为 2.7.0（27000）。
+
 ## 2.6.8 — 2026-11-25
 
 - Standardized shared frontend controls and status indicators on Lucide, including the green check mark for mutual identity verification.

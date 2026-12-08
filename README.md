@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/版本-2.6.8-orange)](package.json)
+[![Version](https://img.shields.io/badge/版本-2.7.0-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -32,7 +32,7 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 | 👥 群聊 | 最多 2000 人群组，新消息使用 Sender Key 加密和身份签名，保留历史密钥版本 |
 | 💬 消息功能 | 文字、图片、视频、文件、语音消息、消息引用、Emoji 面板、Telegram 贴纸包、已读状态 |
 | 🌐 朋友圈 | 发动态（文字+图片/视频）、点赞、评论、标签可见性控制 |
-| 📰 时间线 | 小红书风格公开发帖区，双列瀑布流布局，支持匿名发帖 |
+| 📰 时间线 | 本服双列瀑布流、匿名发帖、按帖公开及只读跨服时间线 |
 | 🔔 消息推送 | ntfy 自由软件通知，不依赖 Google Play 服务 |
 | 🌐 多语言 | 中文、英文、日语、韩语、法语、德语、俄语、西班牙语 |
 | 🔑 两步验证 | Google Authenticator 兼容 TOTP，8 个恢复码 |
@@ -50,9 +50,13 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 
 2.6.8 同步公共前端 `9cc5486`。统一使用 Lucide 界面图标，覆盖身份验证标记、群消息状态、通话、扫码、设置和表情面板。保留 Emoji 输入、最近使用记录和贴纸功能。
 
-### 2.6.7 升级与验证
+### 2.7.0 跨服时间线
 
-请部署 2.6.7 或更新的上游服务端，其中包含好友修复 `d3e95fe` 和 `0d65d79`。服务启动时补全已有的双向好友记录，并提供更新后的好友接口和 `friendship_changed` 通知。群聊的新版密钥分发机制从本客户端 2.6.5 开始支持。使用更早版本的成员应升级客户端。
+同步公共客户端 `d12cc71`。新增只读跨服时间线。可添加管理员已启用的 HTTPS 来源，浏览公开帖。服务器启用跨服发布后，发帖时可选择公开，支持匿名。跨服功能需搭配已配置的 2.7.0 或更新服务端。实名作者显示为 `用户名@域名`。好友、聊天、朋友圈和通话继续使用本服。
+
+### 账号与好友升级验证
+
+请部署 2.6.7 或更新的上游服务端，其中包含好友修复 `d3e95fe` 和 `0d65d79`。从 2.7.0 起，管理员在后台按用户或全量修复双向好友记录。服务端继续提供好友接口和 `friendship_changed` 通知。群聊的新版密钥分发机制从本客户端 2.6.5 开始支持。使用更早版本的成员应升级客户端。
 
 ```bash
 npm run test:security
@@ -213,11 +217,11 @@ cd android
 
 ### F-Droid 构建
 
-版本为 `2.6.8`（`versionCode 26008`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
+版本为 `2.7.0`（`versionCode 27000`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
 
-本仓库的 F-Droid 构建元数据指定 `2.6.8`（`26008`），构建固定到 `v2.6.8` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
+本仓库的 F-Droid 构建元数据指定 `2.7.0`（`27000`），构建固定到 `v2.7.0` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
 
-下载：[GitHub Release v2.6.8](https://github.com/619dev/ppp-f-droid/releases/tag/v2.6.8)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
+下载：[GitHub Release v2.7.0](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.0)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
 
 ---
 
