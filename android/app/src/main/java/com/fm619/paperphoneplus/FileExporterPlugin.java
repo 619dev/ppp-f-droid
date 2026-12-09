@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.DocumentsContract;
+import android.util.Base64;
 
 import androidx.activity.result.ActivityResult;
 
@@ -17,6 +18,9 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -24,11 +28,65 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @CapacitorPlugin(name = "FileExporter")
 public class FileExporterPlugin extends Plugin {
+    private static final String STAGING_PREFIX = "ppp-file-export-";
+    private final Map<String, File> stagedFiles = new ConcurrentHashMap<>();
+
+    @Override
+    public void load() {
+        File[] leftovers = getContext().getCacheDir().listFiles((directory, name) ->
+                name.startsWith(STAGING_PREFIX) && name.endsWith(".tmp"));
+        if (leftovers != null) {
+            for (File leftover : leftovers) leftover.delete();
+        }
+    }
+
+    @PluginMethod
+    public void beginStaging(PluginCall call) {
+        try {
+            String id = UUID.randomUUID().toString();
+            stagedFiles.put(id, File.createTempFile(STAGING_PREFIX, ".tmp", getContext().getCacheDir()));
+            JSObject result = new JSObject();
+            result.put("id", id);
+            call.resolve(result);
+        } catch (Exception error) {
+            call.reject("Cannot stage attachment", error);
+        }
+    }
+
+    @PluginMethod
+    public void appendStaged(PluginCall call) {
+        File file = stagedFiles.get(call.getString("id", ""));
+        String data = call.getString("data", "");
+        if (file == null || data.length() > 700_000) {
+            call.reject("Invalid staged attachment chunk");
+            return;
+        }
+        try (OutputStream output = new FileOutputStream(file, true)) {
+            output.write(Base64.decode(data, Base64.NO_WRAP));
+            call.resolve();
+        } catch (Exception error) {
+            call.reject("Cannot write staged attachment", error);
+        }
+    }
+
+    @PluginMethod
+    public void discardStaged(PluginCall call) {
+        File file = stagedFiles.remove(call.getString("id", ""));
+        if (file != null && !file.delete()) {
+            call.reject("Cannot discard staged attachment");
+            return;
+        }
+        call.resolve();
+    }
+
     @PluginMethod
     public void exportFiles(PluginCall call) {
         JSArray files = call.getArray("files");
@@ -85,29 +143,33 @@ public class FileExporterPlugin extends Plugin {
                 try {
                     JSONObject file = files.getJSONObject(index);
                     String source = file.optString("url", "");
-                    if (source.isEmpty()) throw new IllegalArgumentException("Missing URL");
+                    String stagedId = file.optString("stagedId", "");
+                    File staged = stagedId.isEmpty() ? null : stagedFiles.get(stagedId);
+                    if (staged == null && source.isEmpty()) throw new IllegalArgumentException("Missing file source");
 
                     String requestedName = file.optString("fileName", "file_" + (index + 1));
                     String fileName = uniqueFileName(sanitize(requestedName, "file_" + (index + 1)), usedNames);
                     String mimeType = URLConnection.guessContentTypeFromName(fileName);
                     if (mimeType == null) mimeType = "application/octet-stream";
 
-                    connection = (HttpURLConnection) new URL(source).openConnection();
-                    connection.setConnectTimeout(20_000);
-                    connection.setReadTimeout(60_000);
-                    connection.setInstanceFollowRedirects(true);
-                    if (authorization != null && !authorization.isEmpty()) {
-                        connection.setRequestProperty("Authorization", authorization);
+                    if (staged == null) {
+                        connection = (HttpURLConnection) new URL(source).openConnection();
+                        connection.setConnectTimeout(20_000);
+                        connection.setReadTimeout(60_000);
+                        connection.setInstanceFollowRedirects(true);
+                        if (authorization != null && !authorization.isEmpty()) {
+                            connection.setRequestProperty("Authorization", authorization);
+                        }
+                        int status = connection.getResponseCode();
+                        if (status < 200 || status >= 300) throw new IllegalStateException("HTTP " + status);
                     }
-                    int status = connection.getResponseCode();
-                    if (status < 200 || status >= 300) throw new IllegalStateException("HTTP " + status);
 
                     String treeDocumentId = DocumentsContract.getTreeDocumentId(treeUri);
                     Uri parent = DocumentsContract.buildDocumentUriUsingTree(treeUri, treeDocumentId);
                     destination = DocumentsContract.createDocument(getContext().getContentResolver(), parent, mimeType, fileName);
                     if (destination == null) throw new IllegalStateException("Unable to create destination file");
 
-                    try (InputStream input = connection.getInputStream();
+                    try (InputStream input = staged == null ? connection.getInputStream() : new FileInputStream(staged);
                          OutputStream output = getContext().getContentResolver().openOutputStream(destination, "w")) {
                         if (output == null) throw new IllegalStateException("Unable to open destination file");
                         byte[] buffer = new byte[64 * 1024];

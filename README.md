@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/版本-2.7.0-orange)](package.json)
+[![Version](https://img.shields.io/badge/版本-2.7.3-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -50,9 +50,10 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 
 2.6.8 同步公共前端 `9cc5486`。统一使用 Lucide 界面图标，覆盖身份验证标记、群消息状态、通话、扫码、设置和表情面板。保留 Emoji 输入、最近使用记录和贴纸功能。
 
-### 2.7.0 跨服时间线
+### 2.7.3 跨服好友、群聊和时间线
 
-同步公共客户端 `d12cc71`。新增只读跨服时间线。可添加管理员已启用的 HTTPS 来源，浏览公开帖。服务器启用跨服发布后，发帖时可选择公开，支持匿名。跨服功能需搭配已配置的 2.7.0 或更新服务端。实名作者显示为 `用户名@域名`。好友、聊天、朋友圈和通话继续使用本服。
+同步公共客户端 `131b20d`。新增跨服好友、端到端加密跨服文字私聊及跨服群邀请和扫码入群。群附件上传前加密，时间线自动显示管理员启用的来源，音视频通话仍限本服。跨服功能需要部署支持相应接口的服务端（上游 2.7.2 或更新版本），并在管理后台配置 HTTPS 域名和来源。跨服群沿用原群聊、签名 Sender Key 和最多 2,000 人的成员名单。
+
 
 ### 账号与好友升级验证
 
@@ -217,11 +218,11 @@ cd android
 
 ### F-Droid 构建
 
-版本为 `2.7.0`（`versionCode 27000`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
+版本为 `2.7.3`（`versionCode 27003`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
 
-本仓库的 F-Droid 构建元数据指定 `2.7.0`（`27000`），构建固定到 `v2.7.0` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
+本仓库的 F-Droid 构建元数据指定 `2.7.3`（`27003`），构建固定到 `v2.7.3` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
 
-下载：[GitHub Release v2.7.0](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.0)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
+下载：[GitHub Release v2.7.3](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.3)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
 
 ---
 
@@ -240,7 +241,7 @@ cd android
 - 身份私钥、群组 Sender Key 和身份信任记录由 Android Keystore 支持的原生安全存储保护；聊天缓存按账户加密，解密正文仅保留在运行内存中。
 - 私聊使用逐消息临时 X25519 密钥和 XSalsa20-Poly1305 加密，Ed25519 签名绑定发件人、收件人、消息类型及密文；群聊签名还绑定群组、密钥版本及消息上下文。
 - 私聊双向验证使用共享文本外观密码保护挑战和回执。群消息签名以服务端公布的公钥为校验依据，成员变更时轮换 Sender Key。
-- 服务器可见密文、公开身份/签名密钥及投递元数据。消息签名不会对上传文件本身实施端到端加密。
+- 服务器可见密文、公开身份/签名密钥及投递元数据。新版客户端在上传前加密群图片、视频、语音和文件。旧群附件和私聊附件沿用原有上传方式。
 - 详细协议、安全边界和人工验收步骤见 [tests/README.md](tests/README.md)。
 
 ---

@@ -10,4 +10,4 @@ Configure automatic account deletion after inactivity or delete your account imm
 
 Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
 
-Added read-only federated timelines. Add an administrator-enabled HTTPS source to browse public posts. When federation publishing is enabled, new posts can be shared publicly, including anonymously. Federation requires a configured server running 2.7.0 or later.
+Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local.

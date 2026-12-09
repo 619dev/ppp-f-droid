@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.3 — 2026-12-09
+
+- Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local.
+- Updated Android, the profile footer, and F-Droid metadata to 2.7.3 (27003).
+
+- 新增跨服好友、端到端加密跨服文字私聊及跨服群邀请和扫码入群。群附件上传前加密，时间线自动显示管理员启用的来源，音视频通话仍限本服。
+- Android、个人信息页底部和 F-Droid 元数据更新为 2.7.3（27003）。
+
 ## 2.7.0 — 2026-12-08
 
 - Added read-only federated timeline tabs, per-post public sharing and support for administrator-enabled HTTPS sources. Federation requires server version 2.7.0 or later.

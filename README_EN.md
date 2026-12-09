@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/Version-2.7.0-orange)](package.json)
+[![Version](https://img.shields.io/badge/Version-2.7.3-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -50,9 +50,10 @@ Version `2.6.5` refreshes friends after connecting or receiving a friendship cha
 
 Version 2.6.8 syncs shared frontend `9cc5486`. Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
 
-### 2.7.0 Federated Timelines
+### 2.7.3 Federated Friends, Groups and Timelines
 
-Synced shared client `d12cc71`. Added read-only federated timelines. Add an administrator-enabled HTTPS source to browse public posts. When federation publishing is enabled, new posts can be shared publicly, including anonymously. Federation requires a configured server running 2.7.0 or later. Named authors appear as `username@domain`. Friends, chats, Moments and calls remain local to each server.
+Synced shared client `131b20d`. Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local. Federation requires the matching server APIs (upstream 2.7.2 or later) and HTTPS domains and sources configured by administrators. Existing groups retain signed Sender Keys and a shared roster of up to 2,000 members.
+
 
 ### Account and Friendship Upgrade Checks
 
@@ -217,11 +218,11 @@ cd android
 
 ### F-Droid Build
 
-Version `2.7.0` (`versionCode 27000`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
+Version `2.7.3` (`versionCode 27003`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
 
-The F-Droid build metadata in this repository targets `2.7.0` (`27000`), pinned to the source for `v2.7.0`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
+The F-Droid build metadata in this repository targets `2.7.3` (`27003`), pinned to the source for `v2.7.3`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
 
-Download: [GitHub Release v2.7.0](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.0). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
+Download: [GitHub Release v2.7.3](https://github.com/619dev/ppp-f-droid/releases/tag/v2.7.3). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
 
 ---
 
@@ -240,7 +241,7 @@ Download: [GitHub Release v2.7.0](https://github.com/619dev/ppp-f-droid/releases
 - Identity private keys, group Sender Keys and identity trust records use Android Keystore-backed native storage. Chat caches are encrypted per account; decrypted message bodies remain in process memory.
 - Private messages use per-message ephemeral X25519 keys and XSalsa20-Poly1305 encryption. Ed25519 signatures bind sender, recipient, message type and ciphertext; group signatures also bind the group, key epoch and message context.
 - Mutual private-chat verification uses password-protected challenges and receipts. Group signatures are checked against server-published public keys. Membership changes rotate Sender Keys.
-- The server sees ciphertext, public identity/signing keys and delivery metadata. Message signing does not end-to-end encrypt uploaded file bytes.
+- The server sees ciphertext, public identity/signing keys and delivery metadata. The updated client encrypts group images, video, voice messages and files before upload. Legacy group attachments and private attachments continue to use the existing upload path.
 - See [tests/README.md](tests/README.md) for the protocol, boundaries and manual acceptance checks.
 
 ---

@@ -151,7 +151,30 @@ Builds:
     scandelete:
       - node_modules
 
+  - versionName: 2.7.3
+    versionCode: 27003
+    commit: v2.7.3
+    subdir: android/app
+    sudo:
+      - echo "deb https://deb.debian.org/debian forky main" > /etc/apt/sources.list.d/forky.list
+      - apt-get update
+      - apt-get install -y -t forky npm
+    init:
+      - cd ../..
+      - sh scripts/check-fdroid.sh
+      - npm ci --ignore-scripts
+    gradle:
+      - yes
+    prebuild:
+      - cd ../..
+      - sh scripts/check-fdroid.sh
+      - npm run build
+      - npx --no-install cap sync android
+      - sh scripts/check-fdroid.sh
+    scandelete:
+      - node_modules
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.7.0
-CurrentVersionCode: 27000
+CurrentVersion: 2.7.3
+CurrentVersionCode: 27003

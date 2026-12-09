@@ -1,7 +1,7 @@
 {
   "name": "paperphone-client",
   "private": true,
-  "version": "2.7.0",
+  "version": "2.7.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test:i18n": "node tests/securityI18n.test.cjs",
     "test:security": "node tests/authenticatedMessaging.test.cjs && node tests/signedGroups.test.cjs && node tests/sync.test.cjs",
-    "test:attachments": "node tests/attachments.test.cjs",
+    "test:attachments": "node tests/attachments.test.cjs && node tests/groupAttachments.test.cjs",
     "check:fdroid": "sh scripts/check-fdroid.sh",
     "test:media-cache": "node tests/mediaCache.test.cjs"
   },
@@ -21,7 +21,7 @@
     "@capacitor/ios": "^8.3.3",
     "@capacitor/splash-screen": "^8.0.1",
     "@capacitor/status-bar": "^8.0.2",
-    "crystals-kyber-js": "^2.7.0",
+    "crystals-kyber-js": "^2.7.3",
     "jsqr": "^1.4.0",
     "libsodium-wrappers-sumo": "^0.7.15",
     "livekit-client": "^2.20.2",

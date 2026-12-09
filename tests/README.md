@@ -20,7 +20,7 @@ cd android
 
 F-Droid builds are unsigned locally and signed by F-Droid after building from source. No Google Play signing credentials are required. Run the commands above to validate this checkout; physical-device acceptance is separate.
 
-Verified for this F-Droid port: all six regression suites, TypeScript/Vite build, Capacitor sync, R8-enabled `assembleRelease` with the `arm64-v8a` ABI filter, `lintRelease`, and F-Droid source checks passed. The release runtime dependency report contains no Google Play Services, Firebase, OneSignal or Capacitor push-notification SDK. Gradle generates an unsigned APK, version 2.7.0 (27000). The GitHub release also provides a copy signed outside the source tree with the local release key; F-Droid signs its own builds independently.
+Verified for this F-Droid port: all seven regression suites, TypeScript/Vite build, Capacitor sync, R8-enabled `assembleRelease` with the `arm64-v8a` ABI filter, `lintRelease`, and F-Droid source checks passed. The release runtime dependency report contains no Google Play Services, Firebase, OneSignal or Capacitor push-notification SDK. Gradle generates an unsigned APK, version 2.7.3 (27003). The GitHub release also provides a copy signed outside the source tree with the local release key; F-Droid signs its own builds independently.
 
 ## Cryptographic and synchronization coverage
 
@@ -136,7 +136,7 @@ Use two compatible native clients to verify password setup/unlock, both directio
 
 With a server containing upstream fixes `d3e95fe` and `0d65d79`, verify that startup repairs a one-sided accepted friendship on 2.6.7 or use the admin dashboard repair on 2.7.0 and later. On two Android clients, send and accept an invitation, remove the friendship from a user profile, and check that both contact lists and pending requests refresh. Repeat with one client offline and check the refreshed friend list after reconnecting.
 
-The application and profile footer version is `2.7.0` (`versionCode 27000`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. Message signing does not end-to-end encrypt uploaded file bytes, and no upgrade can recreate previously lost keys.
+The application and profile footer version is `2.7.3` (`versionCode 27003`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. The updated client encrypts new group attachments before upload. Keep existing keys to read previously encrypted content.
 
 See the [main README](../README_EN.md) and [中文说明](../README.md). These client suites use real cryptography with mocked transport and persistence. They provide regression coverage; native-device UI testing remains separate.
 
@@ -160,9 +160,13 @@ Check that an account with enabled two-factor authentication can reset its passw
 - Open the chat emoji panel. Confirm the toolbar and category tabs use Lucide icons. Select and send an emoji, confirm it appears in Recent, then open the sticker tab and send a sticker.
 - Check that the call speed control, QR scanner, language picker, and proxy controls display Lucide icons.
 
-## 2.7.0 federated timeline acceptance
+## 2.7.3 federation acceptance
 
-- Confirm the Profile footer displays `PaperPhonePlus v2.7.0`.
+- Confirm the Profile footer displays `PaperPhonePlus v2.7.3`.
 - Deploy two test instances with public HTTPS. Enable publishing on the source and enable its domain in the reader’s admin dashboard. Verify both the default file list and a dashboard override that disables a file-configured source.
-- Publish local, public named, and public anonymous posts on the source. In the reader, use **Add another federated timeline** with the source address. Check that the named post shows `username@domain`, the anonymous post shows no author, and the local post is absent. Open post details and verify media and read-only controls. Load another page, delete a public post at the source, and reopen the tab to verify the updated feed.
+- Publish local, public named, and public anonymous posts on the source. In the reader, select the automatically listed source tab. Disable that source in the dashboard and verify it disappears after reload. Check that the named post shows `username@domain`, the anonymous post shows no author, and the local post is absent. Open post details and verify media and read-only controls. Load another page, delete a public post at the source, and reopen the tab to verify the updated feed.
 - Verify all eight interface languages and check local timeline browsing with federation disabled.
+
+- With two HTTPS instances, accept a federated friend request and exchange encrypted private text. Invite a remote friend to a group and join with a federated QR code. Verify local-only calls and confirm an existing local invitation still scans.
+- Send group text and encrypted image, video, voice and file attachments in both directions. Check Android single-file and mixed batch export, including cancel and failed decryption. Verify the folder receives decrypted bytes for encrypted files.
+- Run `npm run test:attachments` to cover encrypted upload, HTTPS download and tamper rejection.
