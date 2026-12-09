@@ -151,9 +151,9 @@ Builds:
     scandelete:
       - node_modules
 
-  - versionName: 2.7.3
-    versionCode: 27003
-    commit: v2.7.3
+  - versionName: 2.7.4
+    versionCode: 27004
+    commit: v2.7.4
     subdir: android/app
     sudo:
       - echo "deb https://deb.debian.org/debian forky main" > /etc/apt/sources.list.d/forky.list
@@ -176,5 +176,5 @@ Builds:
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.7.3
-CurrentVersionCode: 27003
+CurrentVersion: 2.7.4
+CurrentVersionCode: 27004

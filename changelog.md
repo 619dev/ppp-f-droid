@@ -4,6 +4,11 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.4 — 2026-12-10
+
+- Fixed the npm dependency lockfile used by F-Droid builds.
+- 修复 F-Droid 构建使用的 npm 依赖锁文件。
+
 ## 2.7.3 — 2026-12-09
 
 - Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local.

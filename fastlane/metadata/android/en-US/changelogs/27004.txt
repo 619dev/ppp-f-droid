@@ -1,0 +1,1 @@
+Fixed dependency installation in the F-Droid build.
