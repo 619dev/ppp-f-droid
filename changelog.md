@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.6 — 2026-12-12
+
+- Updated the shared LiveKit client to 2.26.3 for voice and video calls.
+- Updated Android, the profile footer and F-Droid metadata to 2.7.6 (27006).
+
+- 同步公共客户端，将用于音视频通话的 LiveKit 客户端更新至 2.26.3。
+- Android、个人信息页底部及 F-Droid 元数据更新至 2.7.6（27006）。
+
 ## 2.7.4 — 2026-12-10
 
 - Fixed the npm dependency lockfile used by F-Droid builds.

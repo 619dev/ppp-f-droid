@@ -11,3 +11,5 @@ Configure automatic account deletion after inactivity or delete your account imm
 Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
 
 Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local.
+
+Updated the shared LiveKit client to 2.26.3 for voice and video calls.
