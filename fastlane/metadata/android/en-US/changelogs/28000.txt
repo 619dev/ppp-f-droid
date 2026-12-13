@@ -1,0 +1,1 @@
+Timeline and Moments skip black video frames when generating covers. Videos can still be published with a placeholder if no usable frame is found. Profile highlights locked text appearance with a dismissible reminder. When the server enables federated publishing, new Timeline drafts have public sharing selected by default.

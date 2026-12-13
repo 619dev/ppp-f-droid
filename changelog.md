@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.0 — 2026-12-14
+
+- Timeline and Moments skip black video frames when generating covers. Videos can still be published with a placeholder if no usable frame is found. Profile highlights locked text appearance with a dismissible reminder. When the server enables federated publishing, new Timeline drafts have public sharing selected by default.
+- Updated Android and F-Droid metadata and the profile footer to 2.8.0 (28000).
+
+- 时间线和朋友圈生成视频封面时跳过黑屏画面，找不到可用画面时仍可发布并显示占位图。文本外观锁定时，个人信息页显示可关闭的提醒。服务端开启跨服发布时，新建时间线贴文默认勾选跨服公开。
+- Android、F-Droid 元数据和个人信息页底部更新至 2.8.0（28000）。
+
 ## 2.7.7 — 2026-12-13
 
 - Timeline back navigation restores scroll position. Feed and detail snapshots can be reused for five minutes, with manual refresh available. Media is reused after reconnect, with IndexedDB as a fallback. Unlock text appearance from Message privacy.
