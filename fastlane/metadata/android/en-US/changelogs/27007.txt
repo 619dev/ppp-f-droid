@@ -1,0 +1,1 @@
+Timeline back navigation restores scroll position. Feed and detail snapshots can be reused for five minutes, with manual refresh available. Media is reused after reconnect, with IndexedDB as a fallback. Unlock text appearance from Message privacy.

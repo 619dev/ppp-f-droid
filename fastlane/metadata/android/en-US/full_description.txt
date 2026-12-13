@@ -13,3 +13,5 @@ Standardized Lucide icons for identity verification, group message status, calls
 Added federated friends, encrypted cross-server private text, and cross-server group invitations and QR admission. Group attachments are encrypted before upload. The timeline automatically shows sources enabled by the administrator. Voice and video calls remain local.
 
 Updated the shared LiveKit client to 2.26.3 for voice and video calls.
+
+Timeline back navigation restores scroll position. Feed and detail snapshots can be reused for five minutes, with manual refresh available. Media is reused after reconnect, with IndexedDB as a fallback. Unlock text appearance from Message privacy.

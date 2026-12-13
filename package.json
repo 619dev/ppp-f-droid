@@ -1,7 +1,7 @@
 {
   "name": "paperphone-client",
   "private": true,
-  "version": "2.7.6",
+  "version": "2.7.7",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "test:security": "node tests/authenticatedMessaging.test.cjs && node tests/signedGroups.test.cjs && node tests/sync.test.cjs",
     "test:attachments": "node tests/attachments.test.cjs && node tests/groupAttachments.test.cjs",
     "check:fdroid": "sh scripts/check-fdroid.sh",
-    "test:media-cache": "node tests/mediaCache.test.cjs"
+    "test:media-cache": "node tests/mediaCache.test.cjs",
+    "test:timeline": "node tests/timeline.test.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.7.7 — 2026-12-13
+
+- Timeline back navigation restores scroll position. Feed and detail snapshots can be reused for five minutes, with manual refresh available. Media is reused after reconnect, with IndexedDB as a fallback. Unlock text appearance from Message privacy.
+- Updated Android and F-Droid metadata to 2.7.7 (27007). The profile footer reads the app package version.
+
+- 返回时间线时恢复阅读位置，列表与详情缓存可复用五分钟，也可手动刷新。重连后复用媒体缓存，Cache Storage 不可用时使用 IndexedDB。在「消息隐私」中手动解锁文本外观。
+- Android 与 F-Droid 元数据更新至 2.7.7（27007），个人信息页底部读取应用包版本。
+
 ## 2.7.6 — 2026-12-12
 
 - Updated the shared LiveKit client to 2.26.3 for voice and video calls.
