@@ -1,0 +1,1 @@
+Cross-server contacts now have profiles, private aliases, presence, signed identity verification and safety numbers. Cross-server private chats use the standard conversation screen and support encrypted media, replies, typing indicators, read receipts and synchronized expiry.

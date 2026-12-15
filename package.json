@@ -1,7 +1,7 @@
 {
   "name": "paperphone-client",
   "private": true,
-  "version": "2.8.0",
+  "version": "2.8.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,8 @@
     "test:attachments": "node tests/attachments.test.cjs && node tests/groupAttachments.test.cjs",
     "check:fdroid": "sh scripts/check-fdroid.sh",
     "test:media-cache": "node tests/mediaCache.test.cjs",
-    "test:timeline": "node tests/timeline.test.cjs"
+    "test:timeline": "node tests/timeline.test.cjs",
+    "test:federated-chat": "node tests/federatedChat.test.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

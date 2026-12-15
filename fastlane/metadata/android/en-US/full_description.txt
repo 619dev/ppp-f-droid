@@ -17,3 +17,5 @@ Updated the shared LiveKit client to 2.26.3 for voice and video calls.
 Timeline back navigation restores scroll position. Feed and detail snapshots can be reused for five minutes, with manual refresh available. Media is reused after reconnect, with IndexedDB as a fallback. Unlock text appearance from Message privacy.
 
 Timeline and Moments skip black video frames when generating covers. Videos can still be published with a placeholder if no usable frame is found. Profile highlights locked text appearance with a dismissible reminder. When the server enables federated publishing, new Timeline drafts have public sharing selected by default.
+
+Cross-server contacts now have profiles, private aliases, presence, signed identity verification and safety numbers. Cross-server private chats use the standard conversation screen and support encrypted media, replies, typing indicators, read receipts and synchronized expiry.

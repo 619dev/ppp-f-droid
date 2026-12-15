@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.3 — 2026-12-15
+
+- Cross-server contacts now have profiles, private aliases, presence, signed identity verification and safety numbers. Cross-server private chats use the standard conversation screen and support encrypted media, replies, typing indicators, read receipts and synchronized expiry.
+- Updated Android, the profile footer and F-Droid metadata to 2.8.3 (28003).
+
+- 跨服好友新增资料页、本服私有备注、在线状态、签名身份验证和安全号码。跨服私聊沿用统一会话界面，支持加密媒体、引用、输入提示、已读回执和同步自动删除。
+- Android、个人信息页底部和 F-Droid 元数据更新至 2.8.3（28003）。
+
 ## 2.8.0 — 2026-12-14
 
 - Timeline and Moments skip black video frames when generating covers. Videos can still be published with a placeholder if no usable frame is found. Profile highlights locked text appearance with a dismissible reminder. When the server enables federated publishing, new Timeline drafts have public sharing selected by default.

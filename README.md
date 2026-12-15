@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/版本-2.8.0-orange)](package.json)
+[![Version](https://img.shields.io/badge/版本-2.8.3-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -49,6 +49,10 @@ PaperPhonePlus 是一款微信风格的端对端加密即时通讯应用。本�
 2.6.5 在连接和收到好友关系变更时刷新好友列表，在用户资料页提供添加和删除好友入口，并使用群成员公钥分发带签名的 Sender Key。
 
 2.6.8 同步公共前端 `9cc5486`。统一使用 Lucide 界面图标，覆盖身份验证标记、群消息状态、通话、扫码、设置和表情面板。保留 Emoji 输入、最近使用记录和贴纸功能。
+
+### 2.8.3 跨服会话和好友资料
+
+同步公共客户端 `77fe11f`。跨服好友新增资料页、本服私有备注、在线状态、签名身份验证和安全号码。跨服私聊沿用统一会话界面，支持加密媒体、引用、输入提示、已读回执和同步自动删除。 请同步升级两端的服务端和客户端。跨服通话按钮仍隐藏。
 
 ### 2.8.0 视频封面与消息隐私
 
@@ -230,11 +234,11 @@ cd android
 
 ### F-Droid 构建
 
-版本为 `2.8.0`（`versionCode 28000`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
+版本为 `2.8.3`（`versionCode 28003`）。仅保留 ntfy 通知，不包含 FCM、Google 服务插件、OneSignal 或发布签名密钥。正式构建启用 R8，原生库仅允许 `arm64-v8a`。运行 `npm run check:fdroid` 检查源码，运行 `sh scripts/build-fdroid.sh` 构建未签名 APK。
 
-本仓库的 F-Droid 构建元数据指定 `2.8.0`（`28000`），构建固定到 `v2.8.0` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
+本仓库的 F-Droid 构建元数据指定 `2.8.3`（`28003`），构建固定到 `v2.8.3` 对应源码。GitHub 发布页提供本机发布密钥签名的 APK 和未签名构建；F-Droid 从源码独立构建并使用自己的签名，两种渠道不能直接覆盖安装。
 
-下载：[GitHub Release v2.8.0](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.0)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
+下载：[GitHub Release v2.8.3](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.3)。F-Droid 原收录记录见 [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373)。自动更新检查以 Git 标签为依据。
 
 ---
 
