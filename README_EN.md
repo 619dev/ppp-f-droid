@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/Version-2.8.3-orange)](package.json)
+[![Version](https://img.shields.io/badge/Version-2.8.4-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -49,6 +49,10 @@ Version 2.6.6 syncs shared frontend `79746d7`, adding persistent media caching a
 Version `2.6.5` refreshes friends after connecting or receiving a friendship change, adds friend controls to user profiles, and uses published group member keys for signed Sender Key distribution.
 
 Version 2.6.8 syncs shared frontend `9cc5486`. Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
+
+### 2.8.4 End-to-End Encrypted Calls
+
+Synced shared client `fae4b11`. Direct voice and video calls and group meetings require end-to-end encrypted media. The app shows encryption status and stops setup when the encrypted connection cannot be established. Upgrade the server and every participating client. Android WebView needs Web Crypto, Workers and WebRTC encoded transforms.
 
 ### 2.8.3 Cross-server Chats and Profiles
 
@@ -140,7 +144,7 @@ ppp-f-droid/
 - **Native Bridge**: Capacitor 8 (Android)
 - **Crypto Library**: libsodium-wrappers-sumo (WebAssembly, Curve25519 / XSalsa20-Poly1305)
 - **Compatibility Crypto Dependency**: crystals-kyber-js remains available; the signed path uses X25519. The current registration field `kem_pub` carries an Ed25519 signing public key, not a working post-quantum registration key.
-- **Video Calls**: LiveKit SFU (direct and group calls)
+- **Video Calls**: LiveKit SFU with end-to-end encrypted media for direct and group calls
 - **Push Notifications**: ntfy (free software, without Google Play Services)
 - **UI Icons**: Lucide React
 - **Animations**: Lottie Web
@@ -234,11 +238,11 @@ cd android
 
 ### F-Droid Build
 
-Version `2.8.3` (`versionCode 28003`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
+Version `2.8.4` (`versionCode 28004`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
 
-The F-Droid build metadata in this repository targets `2.8.3` (`28003`), pinned to the source for `v2.8.3`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
+The F-Droid build metadata in this repository targets `2.8.4` (`28004`), pinned to the source for `v2.8.4`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
 
-Download: [GitHub Release v2.8.3](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.3). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
+Download: [GitHub Release v2.8.4](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.4). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
 
 ---
 

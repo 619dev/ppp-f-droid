@@ -22,7 +22,7 @@ cd android
 
 F-Droid builds are unsigned locally and signed by F-Droid after building from source. No Google Play signing credentials are required. Run the commands above to validate this checkout; physical-device acceptance is separate.
 
-Verified for this F-Droid port: all nine regression suites, TypeScript/Vite build, Capacitor sync, R8-enabled `assembleRelease` with the `arm64-v8a` ABI filter, `lintRelease`, and F-Droid source checks passed. The release runtime dependency report contains no Google Play Services, Firebase, OneSignal or Capacitor push-notification SDK. Gradle generates an unsigned APK, version 2.8.3 (28003). The GitHub release also provides a copy signed outside the source tree with the local release key; F-Droid signs its own builds independently.
+Verified for this F-Droid port: all ten regression suites, TypeScript/Vite build, Capacitor sync, R8-enabled `assembleRelease` with the `arm64-v8a` ABI filter, `lintRelease`, and F-Droid source checks passed. The release runtime dependency report contains no Google Play Services, Firebase, OneSignal or Capacitor push-notification SDK. Gradle generates an unsigned APK, version 2.8.4 (28004). The GitHub release also provides a copy signed outside the source tree with the local release key; F-Droid signs its own builds independently.
 
 ## Cryptographic and synchronization coverage
 
@@ -138,7 +138,7 @@ Use two compatible native clients to verify password setup/unlock, both directio
 
 With a server containing upstream fixes `d3e95fe` and `0d65d79`, verify that startup repairs a one-sided accepted friendship on 2.6.7 or use the admin dashboard repair on 2.7.0 and later. On two Android clients, send and accept an invitation, remove the friendship from a user profile, and check that both contact lists and pending requests refresh. Repeat with one client offline and check the refreshed friend list after reconnecting.
 
-The application and profile footer version is `2.8.3` (`versionCode 28003`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. The updated client encrypts new group attachments before upload. Keep existing keys to read previously encrypted content.
+The application and profile footer version is `2.8.4` (`versionCode 28004`). Tests of this shared source do not validate published native clients or Docker images. Local caches retain at most 2,000 messages per conversation; server-side auto-delete and attachment retention remain applicable. The updated client encrypts new group attachments before upload. Keep existing keys to read previously encrypted content.
 
 See the [main README](../README_EN.md) and [中文说明](../README.md). These client suites use real cryptography with mocked transport and persistence. They provide regression coverage; native-device UI testing remains separate.
 
@@ -164,7 +164,7 @@ Check that an account with enabled two-factor authentication can reset its passw
 
 ## 2.7.3 federation acceptance
 
-- Confirm the Profile footer displays `PaperPhonePlus v2.8.3`.
+- Confirm the Profile footer displays `PaperPhonePlus v2.8.4`.
 - Deploy two test instances with public HTTPS. Enable publishing on the source and enable its domain in the reader’s admin dashboard. Verify both the default file list and a dashboard override that disables a file-configured source.
 - Publish local, public named, and public anonymous posts on the source. In the reader, select the automatically listed source tab. Disable that source in the dashboard and verify it disappears after reload. Check that the named post shows `username@domain`, the anonymous post shows no author, and the local post is absent. Open post details and verify media and read-only controls. Load another page, delete a public post at the source, and reopen the tab to verify the updated feed.
 - Verify all eight interface languages and check local timeline browsing with federation disabled.
@@ -181,12 +181,18 @@ Install with `npm ci --ignore-scripts --cache "$(mktemp -d)"` to verify all lock
 
 Run `npm run test:timeline` with Chrome installed. Set `CHROME_BIN` if Chrome is outside its default macOS location. The loopback fixture verifies toolbar and browser back navigation, scroll restoration, request counts, IndexedDB fallback and cache clearing.
 
-On Android, confirm the profile footer shows `PaperPhonePlus v2.8.3`. Open local and federated posts and use both the toolbar and Android system back. Reconnect, refresh manually and reopen after five minutes. Restart with text appearance enabled, unlock from Message privacy, and verify that the configured background lock still applies.
+On Android, confirm the profile footer shows `PaperPhonePlus v2.8.4`. Open local and federated posts and use both the toolbar and Android system back. Reconnect, refresh manually and reopen after five minutes. Restart with text appearance enabled, unlock from Message privacy, and verify that the configured background lock still applies.
 
 ## 2.8.0 video covers and Profile reminder
 
-In Timeline and Moments, upload a video with a black intro and check that a later frame becomes the cover. Publish an entirely black video and verify the placeholder and localized message. With text appearance locked, check that the Profile reminder is dismissible and that the opt-out persists for the same account. Verify the footer reads `PaperPhonePlus v2.8.3`. Test the Timeline public-sharing checkbox with server publishing enabled and disabled.
+In Timeline and Moments, upload a video with a black intro and check that a later frame becomes the cover. Publish an entirely black video and verify the placeholder and localized message. With text appearance locked, check that the Profile reminder is dismissible and that the opt-out persists for the same account. Verify the footer reads `PaperPhonePlus v2.8.4`. Test the Timeline public-sharing checkbox with server publishing enabled and disabled.
 
 ## 2.8.3 cross-server chats and profiles
 
 Run `npm run test:federated-chat` with Chrome or `CHROME_BIN`. The browser fixture checks navigation, media, receipts, typing and remote contact profiles. On two upgraded HTTPS servers, verify private aliases stay on the local server, compare safety numbers, exchange signed identity proofs, and test Android single and batch media export for a cross-server conversation.
+
+## 2.8.4 encrypted calls
+
+Run `npm run test:security` to verify signed media-key exchange with mocked transport and exercise the LiveKit worker with synthetic frames, key changes and tampered ciphertext. Verify the worker is present in the APK.
+
+With an upgraded server and compatible Android WebViews, verify direct audio and video calls, group meetings, a participant joining and leaving, and reconnects. Verify setup stops on an incompatible WebView or when the worker cannot load. Confirm the Profile footer displays `PaperPhonePlus v2.8.4`.

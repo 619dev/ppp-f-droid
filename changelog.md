@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.4 — 2026-12-17
+
+- Direct voice and video calls and group meetings require end-to-end encrypted media. The app shows encryption status and stops setup when the encrypted connection cannot be established.
+- Updated Android, the profile footer and F-Droid metadata to 2.8.4 (28004).
+
+- 本服语音、视频通话和群会议要求媒体端到端加密。应用显示加密状态，无法建立加密连接时停止接入。
+- Android、个人信息页底部和 F-Droid 元数据更新至 2.8.4（28004）。
+
 ## 2.8.3 — 2026-12-15
 
 - Cross-server contacts now have profiles, private aliases, presence, signed identity verification and safety numbers. Cross-server private chats use the standard conversation screen and support encrypted media, replies, typing indicators, read receipts and synchronized expiry.
