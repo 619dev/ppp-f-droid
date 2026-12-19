@@ -4,6 +4,14 @@ All notable changes and new features are recorded here. Historical entries below
 
 所有重要版本改动和新特性统一记录于此。下方历史条目由仓库原有文档迁移而来。
 
+## 2.8.5
+
+- After an administrator resets an account’s identity on a compatible server, sign in on one trusted device to enroll fresh keys. Verify contacts again. Messages encrypted to the previous identity may become unreadable.
+- Updated Android, the profile footer and F-Droid metadata to 2.8.5 (28005).
+
+- 管理员在兼容服务端重置单个账号的身份后，可在一台受信设备上登录并登记新密钥。请重新验证联系人，使用旧身份加密的消息可能无法读取。
+- Android、个人信息页底部和 F-Droid 元数据更新至 2.8.5（28005）。
+
 ## 2.8.4 — 2026-12-17
 
 - Direct voice and video calls and group meetings require end-to-end encrypted media. The app shows encryption status and stops setup when the encrypted connection cannot be established.

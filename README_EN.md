@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-blue)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue)](#)
 [![Capacitor](https://img.shields.io/badge/Capacitor-8-green)](#)
-[![Version](https://img.shields.io/badge/Version-2.8.4-orange)](package.json)
+[![Version](https://img.shields.io/badge/Version-2.8.5-orange)](package.json)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 
 
@@ -49,6 +49,10 @@ Version 2.6.6 syncs shared frontend `79746d7`, adding persistent media caching a
 Version `2.6.5` refreshes friends after connecting or receiving a friendship change, adds friend controls to user profiles, and uses published group member keys for signed Sender Key distribution.
 
 Version 2.6.8 syncs shared frontend `9cc5486`. Standardized Lucide icons for identity verification, group message status, calls, QR scanning, settings and the emoji picker. Emoji insertion, recent emoji and stickers remain available.
+
+### 2.8.5 Account Identity Repair
+
+Synced shared client `e77042e`. After an administrator resets an account’s identity on a compatible server, sign in on one trusted device to enroll fresh keys. Verify contacts again. Messages encrypted to the previous identity may become unreadable.
 
 ### 2.8.4 End-to-End Encrypted Calls
 
@@ -238,11 +242,11 @@ cd android
 
 ### F-Droid Build
 
-Version `2.8.4` (`versionCode 28004`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
+Version `2.8.5` (`versionCode 28005`) retains only ntfy notifications, without FCM, Google Services plugins, OneSignal or release signing secrets. Release builds use R8 and restrict native libraries to `arm64-v8a`. Run `npm run check:fdroid` for source checks and `sh scripts/build-fdroid.sh` for an unsigned release APK.
 
-The F-Droid build metadata in this repository targets `2.8.4` (`28004`), pinned to the source for `v2.8.4`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
+The F-Droid build metadata in this repository targets `2.8.5` (`28005`), pinned to the source for `v2.8.5`. GitHub Releases provide a locally release-signed APK and an unsigned build. F-Droid builds from source and signs independently; APKs from these channels cannot update each other directly.
 
-Download: [GitHub Release v2.8.4](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.4). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
+Download: [GitHub Release v2.8.5](https://github.com/619dev/ppp-f-droid/releases/tag/v2.8.5). Original F-Droid inclusion: [GitLab MR !44373](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/44373). Automatic update checks use Git tags.
 
 ---
 

@@ -21,3 +21,5 @@ Timeline and Moments skip black video frames when generating covers. Videos can 
 Cross-server contacts now have profiles, private aliases, presence, signed identity verification and safety numbers. Cross-server private chats use the standard conversation screen and support encrypted media, replies, typing indicators, read receipts and synchronized expiry.
 
 Direct voice and video calls and group meetings require end-to-end encrypted media. The app shows encryption status and stops setup when the encrypted connection cannot be established.
+
+After an administrator resets an account’s identity on a compatible server, sign in on one trusted device to enroll fresh keys. Verify contacts again. Messages encrypted to the previous identity may become unreadable.

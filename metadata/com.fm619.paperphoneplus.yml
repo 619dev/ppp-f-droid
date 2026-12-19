@@ -289,7 +289,30 @@ Builds:
     scandelete:
       - node_modules
 
+  - versionName: 2.8.5
+    versionCode: 28005
+    commit: v2.8.5
+    subdir: android/app
+    sudo:
+      - echo "deb https://deb.debian.org/debian forky main" > /etc/apt/sources.list.d/forky.list
+      - apt-get update
+      - apt-get install -y -t forky npm
+    init:
+      - cd ../..
+      - sh scripts/check-fdroid.sh
+      - npm ci --ignore-scripts
+    gradle:
+      - yes
+    prebuild:
+      - cd ../..
+      - sh scripts/check-fdroid.sh
+      - npm run build
+      - npx --no-install cap sync android
+      - sh scripts/check-fdroid.sh
+    scandelete:
+      - node_modules
+
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 2.8.4
-CurrentVersionCode: 28004
+CurrentVersion: 2.8.5
+CurrentVersionCode: 28005

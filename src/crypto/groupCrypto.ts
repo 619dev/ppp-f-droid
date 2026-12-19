@@ -144,11 +144,12 @@ export function clearGroupSenderKeys(groupId: string) {
  * Remove ALL sender keys across all groups (when own identity keys change).
  * All previously distributed sender keys become undecryptable with the new key pair.
  */
-export function clearAllSenderKeys() {
+export function clearAllSenderKeys(account = currentAccount()): Promise<unknown> {
   senderKeyCache = []
-  const account = currentAccount()
-  if (account) void deleteSecureSecret(account, SK_SECRET_NAME).catch(() => {})
   localStorage.removeItem(SK_STORAGE_KEY)
+  if (!account) return Promise.resolve()
+  persistence = persistence.catch(() => {}).then(() => deleteSecureSecret(account, SK_SECRET_NAME)).catch(() => {})
+  return persistence
 }
 
 /**
